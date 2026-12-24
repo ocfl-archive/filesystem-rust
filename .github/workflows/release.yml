@@ -1,0 +1,47 @@
+name: Release to crates.io
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Version aus Git-Tag setzen
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "Veröffentliche Version: $VERSION"
+          sed -i "s/^version = \"[^\"]*\"/version = \"$VERSION\"/" Cargo.toml
+          sed -i "s/\(filesystem-\(core\|memory\|zipasfolder\|web\) = {.*version = \"\)[^\"]*/\1$VERSION/" Cargo.toml
+          git diff Cargo.toml
+
+      - name: Tests ausführen
+        run: cargo test --workspace
+
+      - name: Auf crates.io veröffentlichen
+        shell: bash
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          cargo publish -p filesystem-core --allow-dirty
+          sleep 15
+          cargo publish -p filesystem-memory --allow-dirty
+          sleep 15
+          cargo publish -p filesystem-zipasfolder --allow-dirty
+          cargo publish -p filesystem-web --allow-dirty
+          cargo publish -p filesystem-s3 --allow-dirty
+          cargo publish -p filesystem-sftp --allow-dirty
+          sleep 15
+          cargo publish -p filesystem-config --allow-dirty
