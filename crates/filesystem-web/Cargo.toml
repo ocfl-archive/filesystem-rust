@@ -1,0 +1,18 @@
+[package]
+name = "filesystem-web"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Read-only HTTP/HTTPS backend for filesystem-core using ureq"
+
+[features]
+default = []
+tls = ["ureq/rustls"]
+
+[dependencies]
+filesystem-core.workspace = true
+ureq.workspace = true
+httpdate.workspace = true
+percent-encoding.workspace = true

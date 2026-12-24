@@ -1,0 +1,11 @@
+[package]
+name = "filesystem-memory"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Thread-safe in-memory backend for filesystem-core (zero external dependencies)"
+
+[dependencies]
+filesystem-core.workspace = true

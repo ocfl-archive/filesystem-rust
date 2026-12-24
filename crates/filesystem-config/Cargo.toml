@@ -1,0 +1,20 @@
+[package]
+name = "filesystem-config"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Go-compatible TOML configuration loader for VirtualFileSystem"
+
+[dependencies]
+filesystem-core.workspace = true
+filesystem-memory.workspace = true
+filesystem-zipasfolder.workspace = true
+filesystem-web.workspace = true
+serde.workspace = true
+toml.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "filesystem-s3"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "S3 / MinIO / S3-compatible backend abstraction for filesystem-core"
+
+[dependencies]
+filesystem-core.workspace = true

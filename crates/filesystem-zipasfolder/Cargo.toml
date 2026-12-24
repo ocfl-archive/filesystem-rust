@@ -1,0 +1,15 @@
+[package]
+name = "filesystem-zipasfolder"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Read-only ZIP-as-folder decorator wrapping any ReadOnlyFileSystem"
+
+[dependencies]
+filesystem-core.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+filesystem-memory.workspace = true

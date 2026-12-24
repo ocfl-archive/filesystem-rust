@@ -1,0 +1,46 @@
+# Rust / Cargo build artifacts
+/target/
+**/*.rs.bk
+
+# MSVC Windows debug symbols
+*.pdb
+
+# Cargo backup and temporary files
+*.cargo-ok
+
+# Remove this comment if you want to ignore Cargo.lock (recommended for pure libraries,
+# typically kept checked in for binaries and reproducible workspace CI builds).
+# Cargo.lock
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+*.bak
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Profiling and Coverage
+*.profraw
+*.profdata
+cobertura.xml
+lcov.info
+tarpaulin-report.html

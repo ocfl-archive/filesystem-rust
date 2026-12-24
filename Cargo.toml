@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/filesystem-core",
+    "crates/filesystem-memory",
+    "crates/filesystem-zipasfolder",
+    "crates/filesystem-web",
+    "crates/filesystem-s3",
+    "crates/filesystem-sftp",
+    "crates/filesystem-config",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["University Library Basel", "filesystem-rust contributors"]
+license = "Apache-2.0"
+repository = "https://github.com/ocfl-archive/filesystem-rust"
+
+[workspace.dependencies]
+filesystem-core = { path = "crates/filesystem-core", version = "0.1.0" }
+filesystem-memory = { path = "crates/filesystem-memory", version = "0.1.0" }
+filesystem-zipasfolder = { path = "crates/filesystem-zipasfolder", version = "0.1.0" }
+filesystem-web = { path = "crates/filesystem-web", version = "0.1.0" }
+
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+zip = { version = "9.7", default-features = false, features = ["deflate"] }
+ureq = { version = "3.6", default-features = false }
+httpdate = "1.0"
+percent-encoding = "2.3"
+regex = "1.13"
+tempfile = "3"

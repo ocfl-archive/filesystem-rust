@@ -1,0 +1,13 @@
+[package]
+name = "filesystem-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core virtual filesystem traits, LocalFileSystem, and VirtualFileSystem router (zero external dependencies)"
+
+[dependencies]
+
+[dev-dependencies]
+tempfile.workspace = true

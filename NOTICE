@@ -1,0 +1,10 @@
+filesystem-rust
+Copyright 2026 University Library Basel
+
+This product includes software developed at University Library Basel (https://ub.unibas.ch)
+by Juergen Enge and contributors.
+
+This library is a Rust implementation and port based on the original Go library
+'filesystem' (https://github.com/ocfl-archive/filesystem) created and maintained by
+Juergen Enge (University Library Basel), modeled after the module layout of
+'filesystem-java' (https://github.com/ocfl-archive/filesystem-java).
