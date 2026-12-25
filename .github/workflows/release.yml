@@ -35,13 +35,34 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: |
           set -euo pipefail
-          cargo publish -p filesystem-core --allow-dirty
-          sleep 15
-          cargo publish -p filesystem-memory --allow-dirty
-          sleep 15
-          cargo publish -p filesystem-zipasfolder --allow-dirty
-          cargo publish -p filesystem-web --allow-dirty
-          cargo publish -p filesystem-s3 --allow-dirty
-          cargo publish -p filesystem-sftp --allow-dirty
-          sleep 15
-          cargo publish -p filesystem-config --allow-dirty
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          publish_if_missing() {
+            local crate="$1"
+            local sleep_after="${2:-0}"
+            local status
+            status="$(curl -sS -o /dev/null -w '%{http_code}' \
+              -H 'User-Agent: ocfl-archive/filesystem-rust release workflow' \
+              "https://crates.io/api/v1/crates/${crate}/${VERSION}")"
+
+            if [ "$status" = "200" ]; then
+              echo "Überspringe ${crate} ${VERSION} (bereits auf crates.io vorhanden)"
+              return 0
+            elif [ "$status" != "404" ]; then
+              echo "Unerwarteter HTTP-Status ${status} beim Prüfen von ${crate} ${VERSION}" >&2
+              return 1
+            fi
+
+            cargo publish -p "$crate" --allow-dirty
+            if [ "$sleep_after" -gt 0 ]; then
+              sleep "$sleep_after"
+            fi
+          }
+
+          publish_if_missing filesystem-core 15
+          publish_if_missing filesystem-memory 15
+          publish_if_missing filesystem-zipasfolder
+          publish_if_missing filesystem-web
+          publish_if_missing filesystem-s3
+          publish_if_missing filesystem-sftp 15
+          publish_if_missing filesystem-config
